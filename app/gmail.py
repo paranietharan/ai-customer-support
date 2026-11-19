@@ -4,7 +4,7 @@ from email.message import EmailMessage
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 
-from app.config import settings
+from app.config import GmailSettings
 
 SCOPES = ["https://www.googleapis.com/auth/gmail.modify"]
 PROCESSED_LABEL = "ai-processed"
@@ -12,7 +12,8 @@ ESCALATED_LABEL = "needs-human"
 
 
 class Gmail:
-    def __init__(self) -> None:
+    def __init__(self, *, prepare_labels: bool = True) -> None:
+        settings = GmailSettings()
         creds = Credentials(
             token=None,
             refresh_token=settings.google_refresh_token,
@@ -24,7 +25,7 @@ class Gmail:
         self.service = build("gmail", "v1", credentials=creds, cache_discovery=False)
         self.users = self.service.users()
         self.address = self.users.getProfile(userId="me").execute()["emailAddress"]
-        self.label_ids = self._ensure_labels()
+        self.label_ids = self._ensure_labels() if prepare_labels else {}
 
     def _ensure_labels(self) -> dict[str, str]:
         labels = self.users.labels().list(userId="me").execute().get("labels", [])
