@@ -1,0 +1,13 @@
+name: Regression tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - run: uv run --frozen python -c "from app.gmail import Gmail"
+      - run: uv run --frozen python -m unittest discover -s tests
