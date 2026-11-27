@@ -1,7 +1,9 @@
+import os
 from dotenv import load_dotenv
 from pydantic_settings import BaseSettings
 
 load_dotenv()
+
 
 
 class Settings(BaseSettings):
@@ -9,11 +11,13 @@ class Settings(BaseSettings):
     google_client_secret: str
     google_refresh_token: str
     database_url: str
-    classifier_model: str = "anthropic:claude-haiku-5-5"
-    agent_model: str = "anthropic:claude-sonnet-5-5"
+    classifier_model: str = "google:gemini-3.5-flash-lite"
+    agent_model: str = "google:gemini-3.5-flash-lite"
     poll_interval_seconds: int = 60
     dashboard_username: str = "admin"
     dashboard_password: str = ""
+    gemini_api_key: str | None = None
+    google_api_key: str | None = None
 
 
 settings = Settings()
