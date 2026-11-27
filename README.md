@@ -36,3 +36,8 @@ uv run python -m app.poller
 ```bash
 uv run fastapi dev app/main.py
 ```
+
+## Run with Docker
+```bash
+docker compose up -d --build
+```
