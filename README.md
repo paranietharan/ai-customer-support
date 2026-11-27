@@ -1,5 +1,7 @@
 # AI Customer Support
 
+An automated customer support pipeline built with Pydantic AI and Google Gemini. It polls customer emails from Gmail, triages inquiries, answers questions using a Supabase-backed knowledge base, and escalates complex issues according to business rules—benchmarked against golden email evaluations.
+
 ## Seed knowledge base
 ```bash
 uv run python scripts/seed_knowledge_base.py
